@@ -15,7 +15,7 @@ const moods = [
 
 export function mountPixelAsuna({
   root,
-  imageSrc = "./pixel-asuna/assets/asuna-idle.png",
+  imageSrc = "./pixel-asuna/assets/asuna-idle.png.png",
   simbaSrc = "./pixel-asuna/assets/simba.png"
 }) {
   if (!root) {
