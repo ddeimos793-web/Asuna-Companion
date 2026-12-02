@@ -17,7 +17,8 @@ export function mountPixelAsuna({
   root,
   imageSrc = "./assets/asuna-idle.png",
   showSimba = false,
-  simbaSrc = "./assets/simba.png"
+  simbaSrc = "./assets/simba.png",
+  onImageError = null
 }) {
   if (!root) {
     throw new Error("Не найден контейнер Pixel Asuna");
@@ -29,7 +30,6 @@ export function mountPixelAsuna({
 
       <img
         class="asuna-sprite"
-        src="${imageSrc}"
         alt="Асуна"
       >
 
@@ -46,6 +46,16 @@ export function mountPixelAsuna({
   const character = root.querySelector(".pixel-asuna");
   const sprite = character.querySelector(".asuna-sprite");
 
+  sprite.addEventListener("error", () => {
+    console.error("Не удалось загрузить изображение Асуны:", imageSrc);
+
+    if (typeof onImageError === "function") {
+      onImageError(imageSrc);
+    }
+  });
+
+  sprite.src = imageSrc;
+
   return {
     setMood(mood) {
       character.dataset.mood =
@@ -54,6 +64,10 @@ export function mountPixelAsuna({
 
     getMood() {
       return character.dataset.mood;
+    },
+
+    getMoods() {
+      return [...moods];
     },
 
     show() {
