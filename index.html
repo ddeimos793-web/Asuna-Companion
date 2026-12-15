@@ -1061,13 +1061,32 @@ body[data-motion="reduced"] .flower { transform: none; }
     <div id="pixelAsunaSprite"></div>
 </div>
     
-    <div class="input-area">
-        <input id="message"
-               type="text"
-               placeholder="Напиши что-нибудь...">
+<div class="input-area">
+    <button
+        id="voiceInputButton"
+        type="button"
+        class="sakura-mic"
+        aria-label="Начать голосовой ввод"
+        aria-pressed="false"
+        title="Голосовой ввод"
+        onclick="toggleVoiceInput()"
+    >
+        <span class="sakura-petals" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+        <span class="sakura-center" aria-hidden="true"></span>
+    </button>
 
-        <button id="sendButton" onclick="sendMessage()">➤</button>
-    </div>
+    <input id="message"
+           type="text"
+           placeholder="Напиши что-нибудь...">
+
+    <button id="sendButton" onclick="sendMessage()">➤</button>
+</div>
 
 </div>
 
