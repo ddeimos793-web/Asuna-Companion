@@ -658,11 +658,26 @@ body[data-asuna-emotion="tenderness"] .flower {
     width: 10px;
     height: 17px;
     border-radius: 80% 80% 55% 55%;
-    background: linear-gradient(145deg, #ffe1f2, #ff83bd 75%);
+
+    background: linear-gradient(
+        145deg,
+        #fff0fa,
+        #ff83bd 75%
+    );
+
     transform-origin: 50% 100%;
-    transform: rotate(var(--angle)) translateY(-5px) scale(.48);
-    opacity: .8;
-    transition: transform .45s ease, opacity .4s ease;
+
+    transform:
+        rotate(var(--angle))
+        translateY(-4px)
+        scale(0.35);
+
+    opacity: 0.75;
+
+    transition:
+        transform 0.85s cubic-bezier(.22, 1, .36, 1),
+        opacity 0.7s ease,
+        background 0.7s ease;
 }
 
 .sakura-petals span:nth-child(1) { --angle: 0deg; }
@@ -670,7 +685,7 @@ body[data-asuna-emotion="tenderness"] .flower {
 .sakura-petals span:nth-child(3) { --angle: 144deg; }
 .sakura-petals span:nth-child(4) { --angle: 216deg; }
 .sakura-petals span:nth-child(5) { --angle: 288deg; }
-
+    
 .sakura-center {
     position: absolute;
     width: 7px;
