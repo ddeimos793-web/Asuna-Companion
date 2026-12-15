@@ -712,38 +712,84 @@ body[data-asuna-emotion="tenderness"] .flower {
 @keyframes sakuraBreathing {
     0%, 100% { transform: scale(.96); }
     50% { transform: scale(1.05); }
+
+
+/* САКУРА — ГОЛОСОВОЙ ВВОД */
+
+.sakura-mic {
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid #d99bdc66;
+    border-radius: 17px;
+    background: radial-gradient(circle, #55315f, #24152f);
+    box-shadow: 0 0 10px #d779d922;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    animation: sakuraBreathing 3s ease-in-out infinite;
+    transition: background .5s ease, box-shadow .5s ease;
 }
-    
+
+.sakura-petals {
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.sakura-petals span {
+    position: absolute;
+    left: 10px;
+    top: 5px;
+    width: 10px;
+    height: 13px;
+    border-radius: 80% 80% 55% 55%;
+    background: linear-gradient(145deg, #fff0fa, #ff83bd);
+    transform-origin: 50% 100%;
+    transform: rotate(var(--angle)) translateY(-5px) scale(.65);
+    opacity: .9;
+    transition: transform .65s cubic-bezier(.22, 1, .36, 1),
+                opacity .5s ease;
+}
+
+.sakura-petals span:nth-child(1) { --angle: 0deg; }
+.sakura-petals span:nth-child(2) { --angle: 72deg; }
+.sakura-petals span:nth-child(3) { --angle: 144deg; }
+.sakura-petals span:nth-child(4) { --angle: 216deg; }
+.sakura-petals span:nth-child(5) { --angle: 288deg; }
+
+.sakura-center {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe5fa;
+    box-shadow: 0 0 7px #ffb6df;
+    pointer-events: none;
+}
+
+@keyframes sakuraBreathing {
+    0%, 100% { transform: scale(.97); }
+    50% { transform: scale(1.04); }
+}
+
 .sakura-mic.is-open .sakura-petals span {
     opacity: 1;
-
-    transform:
-        rotate(var(--angle))
-        translateY(-9px)
-        scale(1);
+    transform: rotate(var(--angle)) translateY(-8px) scale(1);
 }
 
 .sakura-mic.is-open {
-    background: radial-gradient(
-        circle,
-        #75466f,
-        #382044
-    );
-
+    background: radial-gradient(circle, #75466f, #382044);
     border-color: #ffb4db99;
-
-    box-shadow:
-        0 0 12px #ff83bd44,
-        0 0 22px #b69aff33;
+    box-shadow: 0 0 12px #ff83bd44, 0 0 22px #b69aff33;
 }
 
 .sakura-mic.is-listening {
     animation: sakuraListening 1.2s ease-in-out infinite;
-
-    box-shadow:
-        0 0 14px #ff83bd66,
-        0 0 22px #b69aff33;
-
+    box-shadow: 0 0 14px #ff83bd66, 0 0 22px #b69aff33;
     border-color: #ffb4db99;
 }
 
@@ -751,6 +797,7 @@ body[data-asuna-emotion="tenderness"] .flower {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.04); }
 }
+
 .sakura-mic:focus-visible {
     outline: 2px solid #ffd1ed;
     outline-offset: 3px;
@@ -760,6 +807,7 @@ body[data-asuna-emotion="tenderness"] .flower {
     .sakura-mic { animation: none; }
     .sakura-petals span { transition: none; }
 }
+
     /* МЕСТО ДЛЯ PIXEL ASUNA */
 #pixelAsunaDock {
     min-height: 76px;
