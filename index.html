@@ -1328,29 +1328,18 @@ function updateWorldTime() {
     const hour = new Date().getHours();
 
     let phase = "night";
-    let greeting = "Тихий уголок среди звёзд";
 
     if (hour >= 5 && hour < 8) {
         phase = "dawn";
-        greeting = "Мир постепенно просыпается вместе с тобой";
     } else if (hour >= 8 && hour < 16) {
         phase = "day";
-        greeting = "Пусть этот день будет светлым 🌸";
     } else if (hour >= 16 && hour < 19) {
         phase = "sunset";
-        greeting = "Вечер окрашивает небо в розовое золото";
     } else if (hour >= 19 && hour < 21) {
         phase = "dusk";
-        greeting = "Сумерки укрывают наш маленький мир";
     }
 
     document.body.dataset.time = phase;
-
-    const hint = document.getElementById("timeGreeting");
-
-    if (hint) {
-        hint.textContent = greeting;
-    }
 }
 
 updateWorldTime();
