@@ -633,16 +633,30 @@ body[data-asuna-emotion="tenderness"] .flower {
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid #d99bdc88;
+
+    border: 1px solid #d99bdc66;
     border-radius: 17px;
-    background: radial-gradient(circle, #55315f, #24152f);
-    box-shadow: 0 0 12px #d779d933;
+
+    background: radial-gradient(
+        circle,
+        #55315f,
+        #24152f
+    );
+
+    box-shadow: 0 0 10px #d779d922;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     overflow: visible;
+
     animation: sakuraBreathing 3s ease-in-out infinite;
-    transition: background .35s, box-shadow .35s;
+
+    transition:
+        background 0.85s ease,
+        box-shadow 0.85s ease,
+        border-color 0.85s ease;
 }
 
 .sakura-petals {
@@ -699,21 +713,38 @@ body[data-asuna-emotion="tenderness"] .flower {
     0%, 100% { transform: scale(.96); }
     50% { transform: scale(1.05); }
 }
-
+    
 .sakura-mic.is-open .sakura-petals span {
     opacity: 1;
-    transform: rotate(var(--angle)) translateY(-9px) scale(1);
+
+    transform:
+        rotate(var(--angle))
+        translateY(-9px)
+        scale(1);
 }
 
 .sakura-mic.is-open {
-    background: radial-gradient(circle, #914b86, #382044);
-    box-shadow: 0 0 18px #ff83bd88;
+    background: radial-gradient(
+        circle,
+        #75466f,
+        #382044
+    );
+
+    border-color: #ffb4db99;
+
+    box-shadow:
+        0 0 12px #ff83bd44,
+        0 0 22px #b69aff33;
 }
 
 .sakura-mic.is-listening {
     animation: sakuraListening 1.2s ease-in-out infinite;
-    box-shadow: 0 0 22px #ff83bdcc;
-    border-color: #ffb4db;
+
+    box-shadow:
+        0 0 14px #ff83bd66,
+        0 0 22px #b69aff33;
+
+    border-color: #ffb4db99;
 }
 
 @keyframes sakuraListening {
