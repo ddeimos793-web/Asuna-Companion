@@ -1220,6 +1220,99 @@ const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 const sendButton = document.getElementById("sendButton");
 
+    /* ГОЛОСОВОЙ ВВОД ЧЕРЕЗ САКУРУ */
+
+const voiceInputButton = document.getElementById("voiceInputButton");
+
+const SpeechRecognitionAPI =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let voiceRecognition = null;
+let voiceInputActive = false;
+let voiceBaseText = "";
+let voiceTranscript = "";
+
+if (SpeechRecognitionAPI) {
+    voiceRecognition = new SpeechRecognitionAPI();
+
+    voiceRecognition.lang = "ru-RU";
+    voiceRecognition.continuous = true;
+    voiceRecognition.interimResults = true;
+
+    voiceRecognition.onstart = () => {
+        voiceInputActive = true;
+        voiceInputButton.classList.add("is-open", "is-listening");
+        voiceInputButton.setAttribute("aria-pressed", "true");
+        voiceInputButton.setAttribute("aria-label", "Остановить голосовой ввод");
+    };
+
+    voiceRecognition.onresult = (event) => {
+        let interim = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+
+            if (event.results[i].isFinal) {
+                voiceTranscript += transcript + " ";
+            } else {
+                interim += transcript;
+            }
+        }
+
+        input.value = voiceBaseText +
+            (voiceBaseText && (voiceTranscript || interim) ? " " : "") +
+            voiceTranscript + interim;
+    };
+
+    voiceRecognition.onerror = (event) => {
+        console.warn("Ошибка распознавания речи:", event.error);
+
+        if (event.error === "not-allowed" ||
+            event.error === "service-not-allowed") {
+            showNotice("Разреши доступ к микрофону в браузере 💜");
+        } else if (event.error === "no-speech") {
+            showNotice("Я не услышала голос. Попробуй ещё раз 🌸");
+        } else if (event.error !== "aborted") {
+            showNotice("Не удалось распознать речь. Попробуй ещё раз.");
+        }
+    };
+
+    voiceRecognition.onend = () => {
+        voiceInputActive = false;
+
+        voiceInputButton.classList.remove("is-listening");
+        voiceInputButton.classList.add("is-open");
+        voiceInputButton.setAttribute("aria-pressed", "false");
+        voiceInputButton.setAttribute("aria-label", "Начать голосовой ввод");
+
+        setTimeout(() => {
+            voiceInputButton.classList.remove("is-open");
+        }, 700);
+    };
+}
+
+function toggleVoiceInput() {
+    if (!voiceRecognition) {
+        showNotice("Голосовой ввод не поддерживается этим браузером.");
+        return;
+    }
+
+    if (voiceInputActive) {
+        voiceRecognition.stop();
+        return;
+    }
+
+    voiceBaseText = input.value.trim();
+    voiceTranscript = "";
+
+    try {
+        voiceRecognition.start();
+    } catch (error) {
+        console.warn("Не удалось запустить микрофон:", error);
+        showNotice("Микрофон уже запускается. Подожди немного 💜");
+    }
+}
+
 let history = [];
 
 try {
