@@ -1131,8 +1131,43 @@ body[data-motion="reduced"] .flower { transform: none; }
         <strong>📌 Закреплённые сообщения</strong>
         <div id="pinnedList"></div>
     </div>
-
     <div id="chat" class="chat"></div>
+
+<!-- ГОЛОСОВАЯ ПАНЕЛЬ АСУНЫ -->
+<div id="asunaVoicePanel" class="asuna-voice-panel hidden">
+
+    <div class="voice-panel-header">
+        <div>
+            <strong>❄️ Asuna Voice</strong>
+            <div id="voiceStatus">Асуна рядом 💜</div>
+        </div>
+
+        <div class="voice-panel-controls">
+            <button type="button" onclick="minimizeAsunaVoice()">−</button>
+            <button type="button" onclick="closeAsunaVoice()">×</button>
+        </div>
+    </div>
+
+    <div class="voice-flower-stage">
+        <div class="voice-sakura">🌸</div>
+        <div class="voice-snow">❄️</div>
+    </div>
+
+    <div class="voice-transcript">
+        <small>ТВОИ СЛОВА</small>
+        <div id="voiceUserText">Я слушаю тебя...</div>
+    </div>
+
+    <div class="voice-transcript">
+        <small>ОТВЕТ АСУНЫ</small>
+        <div id="voiceAsunaText">Мы можем поговорить обо всём 💜</div>
+    </div>
+
+    <div id="voiceImages" class="voice-images"></div>
+
+</div>
+<!-- КОНЕЦ ГОЛОСОВОЙ ПАНЕЛИ -->
+
      <!-- МЕСТО ОБИТАНИЯ PIXEL ASUNA -->
 <div id="pixelAsunaStage">
     <div id="pixelAsunaSprite"></div>
