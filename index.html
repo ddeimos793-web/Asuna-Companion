@@ -101,6 +101,87 @@ body[data-time="night"] .sky-night {
     background: linear-gradient(180deg, #21162d55, #100b1cdd);
     filter: blur(2px);
 }
+    /* СЕЗОННОЕ ОФОРМЛЕНИЕ ASUNA */
+#worldBackground::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* Зима ❄️ */
+body[data-season="winter"] #worldBackground::after {
+    opacity: .8;
+    background-image:
+        radial-gradient(3px 3px at 15% 20%, #fff 45%, transparent 65%),
+        radial-gradient(2px 2px at 40% 60%, #dff4ff 45%, transparent 65%),
+        radial-gradient(3px 3px at 75% 35%, #fff 45%, transparent 65%),
+        radial-gradient(2px 2px at 90% 80%, #dff4ff 45%, transparent 65%);
+    background-size: 180px 180px;
+    animation: seasonalSnow 12s linear infinite;
+}
+
+/* Весна 🌸 */
+body[data-season="spring"] #worldBackground::after {
+    opacity: .55;
+    background-image:
+        radial-gradient(5px 5px at 20% 30%, #ffb6d9aa 40%, transparent 65%),
+        radial-gradient(4px 4px at 70% 65%, #ffd1e8aa 40%, transparent 65%);
+    background-size: 150px 180px;
+}
+
+/* Лето ☀️ */
+body[data-season="summer"] #worldBackground::after {
+    opacity: .55;
+    background-image:
+        radial-gradient(100px 100px at 85% 15%, #ffe6a533, transparent),
+        radial-gradient(80px 80px at 15% 75%, #a8e8a522, transparent);
+}
+
+/* Осень 🍁 */
+body[data-season="autumn"] #worldBackground::after {
+    opacity: .5;
+    background-image:
+        radial-gradient(5px 5px at 20% 30%, #ffb45c99 40%, transparent 65%),
+        radial-gradient(4px 4px at 70% 65%, #e68a4599 40%, transparent 65%),
+        radial-gradient(5px 5px at 90% 20%, #ffd08099 40%, transparent 65%);
+    background-size: 190px 200px;
+}
+
+@keyframes seasonalSnow {
+    from { background-position: 0 0; }
+    to { background-position: 90px 180px; }
+}
+
+body[data-season="winter"] .world-blossoms {
+    opacity: .12;
+    filter: drop-shadow(0 0 22px #bdeaff);
+}
+
+body[data-season="spring"] .world-blossoms { opacity: .45; }
+body[data-season="summer"] .world-blossoms { opacity: .18; }
+
+body[data-season="autumn"] .world-blossoms {
+    opacity: .12;
+    filter: hue-rotate(95deg);
+}
+
+body[data-season="winter"] .hero {
+    border-color: #bdeaff77;
+    box-shadow: 0 12px 35px #8bdcff22;
+}
+
+body[data-season="spring"] .hero { border-color: #ffb6d988; }
+body[data-season="summer"] .hero { border-color: #ffe5a966; }
+body[data-season="autumn"] .hero { border-color: #e6a16c88; }
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-season="winter"] #worldBackground::after {
+        animation: none;
+    }
+}
 
 #worldStars {
     position: absolute;
@@ -918,6 +999,7 @@ body[data-motion="reduced"] .flower { transform: none; }
         <div class="flower">🌸</div>
         <div class="hero-label">Асуна рядом</div>
         <div class="hero-hint" id="timeGreeting">Тихий уголок среди звёзд</div>
+<div class="hero-hint" id="seasonInfo">Определяем дату...</div>
     </div>
 
     <div class="section-title">Что будем делать?</div>
