@@ -1137,38 +1137,36 @@ body[data-motion="reduced"] .flower { transform: none; }
 <div id="pixelAsunaStage">
     <div id="pixelAsunaSprite"></div>
 </div>
-    
+
 <div class="input-area">
     <button
-
-        <button
-    id="voiceInputButton"
-    type="button"
-    class="sakura-mic"
-    aria-label="Начать голосовой ввод"
-    aria-pressed="false"
-    title="Голосовой ввод"
-    onclick="toggleVoiceInput()"
->
-    <svg class="sakura-flower" viewBox="0 0 100 100" aria-hidden="true">
-        <g class="sakura-blossom">
-            <ellipse cx="50" cy="27" rx="13" ry="23"/>
-            <ellipse cx="72" cy="43" rx="13" ry="23" transform="rotate(72 72 43)"/>
-            <ellipse cx="64" cy="69" rx="13" ry="23" transform="rotate(144 64 69)"/>
-            <ellipse cx="36" cy="69" rx="13" ry="23" transform="rotate(216 36 69)"/>
-            <ellipse cx="28" cy="43" rx="13" ry="23" transform="rotate(288 28 43)"/>
-        </g>
-        <circle class="sakura-flower-center" cx="50" cy="50" r="7"/>
-    </svg>
+        id="voiceInputButton"
+        type="button"
+        class="sakura-mic"
+        aria-label="Начать голосовой ввод"
+        aria-pressed="false"
+        title="Голосовой режим Асуны"
+        onclick="toggleVoiceInput()"
+    >
+        <svg class="sakura-flower" viewBox="0 0 100 100" aria-hidden="true">
+            <g class="sakura-blossom">
+                <ellipse cx="50" cy="27" rx="13" ry="23"/>
+                <ellipse cx="72" cy="43" rx="13" ry="23" transform="rotate(72 72 43)"/>
+                <ellipse cx="64" cy="69" rx="13" ry="23" transform="rotate(144 64 69)"/>
+                <ellipse cx="36" cy="69" rx="13" ry="23" transform="rotate(216 36 69)"/>
+                <ellipse cx="28" cy="43" rx="13" ry="23" transform="rotate(288 28 43)"/>
+            </g>
+            <circle class="sakura-flower-center" cx="50" cy="50" r="7"/>
+        </svg>
     </button>
 
-    <input id="message"
-           type="text"
-           placeholder="Напиши что-нибудь...">
+    <input
+        id="message"
+        type="text"
+        placeholder="Напиши что-нибудь..."
+    >
 
     <button id="sendButton" onclick="sendMessage()">➤</button>
-</div>
-
 </div>
 
 <!-- БОКОВАЯ ПАНЕЛЬ -->
