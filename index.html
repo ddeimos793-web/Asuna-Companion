@@ -1358,6 +1358,70 @@ updateWorldTime();
 
 setInterval(updateWorldTime, 60 * 1000);
 
+/* ASUNA AWARENESS CALENDAR */
+
+const ASUNA_SEASONS = {
+    winter: "Зима ❄️",
+    spring: "Весна 🌸",
+    summer: "Лето ☀️",
+    autumn: "Осень 🍁"
+};
+
+function getCalendarState(date = new Date()) {
+    const month = date.getMonth() + 1;
+    let season;
+
+    if ([12, 1, 2].includes(month)) season = "winter";
+    else if ([3, 4, 5].includes(month)) season = "spring";
+    else if ([6, 7, 8].includes(month)) season = "summer";
+    else season = "autumn";
+
+    return {
+        day: date.getDate(),
+        month,
+        year: date.getFullYear(),
+        monthName: new Intl.DateTimeFormat("ru-RU", { month: "long" }).format(date),
+        weekday: new Intl.DateTimeFormat("ru-RU", { weekday: "long" }).format(date),
+        season,
+        seasonName: ASUNA_SEASONS[season],
+        date: date.toLocaleDateString("ru-RU"),
+        time: date.toLocaleTimeString("ru-RU"),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+    };
+}
+
+function updateCalendarSeason() {
+    const calendar = getCalendarState();
+
+    document.body.dataset.season = calendar.season;
+    document.body.dataset.month = calendar.month;
+    document.body.dataset.year = calendar.year;
+
+    const seasonInfo = document.getElementById("seasonInfo");
+
+    if (seasonInfo) {
+        const month = calendar.monthName;
+        const formattedMonth = month.charAt(0).toUpperCase() + month.slice(1);
+
+        seasonInfo.textContent =
+            `${calendar.day} ${formattedMonth} ${calendar.year} • ${calendar.weekday} • ${calendar.seasonName}`;
+    }
+
+    return calendar;
+}
+
+updateCalendarSeason();
+setInterval(updateCalendarSeason, 60 * 1000);
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        updateCalendarSeason();
+        updateWorldTime();
+    }
+});
+
+window.addEventListener("focus", updateCalendarSeason);
+
 /* ЗАСТАВКА */
 
 let splashClosed = false;
