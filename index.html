@@ -625,6 +625,96 @@ body[data-asuna-emotion="tenderness"] .flower {
     border-radius: 24px;
     backdrop-filter: blur(8px);
 }
+    /* БУТОН САКУРЫ — ГОЛОСОВОЙ ВВОД */
+
+.sakura-mic {
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid #d99bdc88;
+    border-radius: 17px;
+    background: radial-gradient(circle, #55315f, #24152f);
+    box-shadow: 0 0 12px #d779d933;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    animation: sakuraBreathing 3s ease-in-out infinite;
+    transition: background .35s, box-shadow .35s;
+}
+
+.sakura-petals {
+    position: relative;
+    width: 30px;
+    height: 30px;
+}
+
+.sakura-petals span {
+    position: absolute;
+    left: 10px;
+    top: 3px;
+    width: 10px;
+    height: 17px;
+    border-radius: 80% 80% 55% 55%;
+    background: linear-gradient(145deg, #ffe1f2, #ff83bd 75%);
+    transform-origin: 50% 100%;
+    transform: rotate(var(--angle)) translateY(-5px) scale(.48);
+    opacity: .8;
+    transition: transform .45s ease, opacity .4s ease;
+}
+
+.sakura-petals span:nth-child(1) { --angle: 0deg; }
+.sakura-petals span:nth-child(2) { --angle: 72deg; }
+.sakura-petals span:nth-child(3) { --angle: 144deg; }
+.sakura-petals span:nth-child(4) { --angle: 216deg; }
+.sakura-petals span:nth-child(5) { --angle: 288deg; }
+
+.sakura-center {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff0a8;
+    box-shadow: 0 0 8px #ffe6a8;
+}
+
+@keyframes sakuraBreathing {
+    0%, 100% { transform: scale(.96); }
+    50% { transform: scale(1.05); }
+}
+
+.sakura-mic.is-open .sakura-petals span {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(-9px) scale(1);
+}
+
+.sakura-mic.is-open {
+    background: radial-gradient(circle, #914b86, #382044);
+    box-shadow: 0 0 18px #ff83bd88;
+}
+
+.sakura-mic.is-listening {
+    animation: sakuraListening 1.2s ease-in-out infinite;
+    box-shadow: 0 0 22px #ff83bdcc;
+    border-color: #ffb4db;
+}
+
+@keyframes sakuraListening {
+    0%, 100% { transform: scale(.96); }
+    50% { transform: scale(1.12); }
+}
+
+.sakura-mic:focus-visible {
+    outline: 2px solid #ffd1ed;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sakura-mic { animation: none; }
+    .sakura-petals span { transition: none; }
+}
     /* МЕСТО ДЛЯ PIXEL ASUNA */
 #pixelAsunaDock {
     min-height: 76px;
