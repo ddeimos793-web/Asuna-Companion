@@ -1266,15 +1266,7 @@ if (SpeechRecognitionAPI) {
 
     voiceRecognition.onerror = (event) => {
         console.warn("Ошибка распознавания речи:", event.error);
-
-        if (event.error === "not-allowed" ||
-            event.error === "service-not-allowed") {
-            showNotice("Разреши доступ к микрофону в браузере 💜");
-        } else if (event.error === "no-speech") {
-            showNotice("Я не услышала голос. Попробуй ещё раз 🌸");
-        } else if (event.error !== "aborted") {
-            showNotice("Не удалось распознать речь. Попробуй ещё раз.");
-        }
+        showNotice("Ошибка микрофона: " + event.error);
     };
 
     voiceRecognition.onend = () => {
