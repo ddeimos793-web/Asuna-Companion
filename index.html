@@ -2045,6 +2045,10 @@ function openChat() {
 }
 
 function closeChat() {
+    if (voiceInputActive && voiceRecognition) {
+        voiceRecognition.stop();
+    }
+
     document.getElementById("chatScreen").classList.add("hidden");
     document.getElementById("homeScreen").classList.remove("hidden");
 }
