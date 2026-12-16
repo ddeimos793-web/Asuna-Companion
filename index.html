@@ -1095,6 +1095,59 @@ body[data-motion="reduced"] .flower { transform: none; }
     border-bottom: 1px solid rgba(255,255,255,0.1);
     overflow-wrap: anywhere;
 }  
+
+
+/* ПРАЗДНИЧНЫЙ МИР АСУНЫ */
+#christmasDecor { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.christmas-garland { position: absolute; top: 0; left: 0; width: 100%; height: 74px; opacity: .95; }
+.garland-wire { position: absolute; top: 9px; left: -3%; width: 106%; height: 48px; border-top: 2px solid #55415f; border-radius: 50%; transform: rotate(1deg); }
+.garland-bulbs { position: absolute; top: 14px; left: 3%; right: 3%; display: flex; justify-content: space-around; }
+.garland-bulbs span { width: 9px; height: 13px; border-radius: 50% 50% 45% 45%; background: var(--bulb); box-shadow: 0 0 9px var(--bulb), 0 0 18px var(--bulb); animation: bulbGlow 1.8s ease-in-out infinite alternate; animation-delay: var(--delay); }
+@keyframes bulbGlow { from { opacity: .48; filter: brightness(.8); } to { opacity: 1; filter: brightness(1.5); } }
+.christmas-tree { position: absolute; left: max(8px, env(safe-area-inset-left)); bottom: 12px; font-size: clamp(58px, 16vw, 94px); line-height: 1; filter: drop-shadow(0 0 12px #9bffcf55); opacity: .78; animation: treeTwinkle 3s ease-in-out infinite; }
+.christmas-tree::after { content: '✨'; position: absolute; top: -13px; left: 40%; font-size: 19px; animation: starTwinkle 1.4s ease-in-out infinite alternate; }
+@keyframes treeTwinkle { 0%,100% { filter: drop-shadow(0 0 8px #9bffcf44); } 50% { filter: drop-shadow(0 0 16px #9bffcf99); } }
+@keyframes starTwinkle { from { opacity: .5; transform: scale(.8) rotate(-12deg); } to { opacity: 1; transform: scale(1.2) rotate(12deg); } }
+#christmasSnow { position: absolute; inset: 0; overflow: hidden; }
+.christmas-flake { position: absolute; top: -20px; color: #eaf8ff; text-shadow: 0 0 7px #c9eaff; opacity: var(--opacity); font-size: var(--size); animation: snowFall var(--duration) linear var(--delay) infinite; }
+@keyframes snowFall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); } }
+body[data-christmas="off"] #christmasDecor { display: none; }
+body[data-christmas="off"] #christmasToggle { opacity: .75; }
+@media (max-width: 520px) { .christmas-tree { bottom: 8px; opacity: .58; } .christmas-garland { height: 58px; } .garland-bulbs span { width: 7px; height: 10px; } }
+@media (prefers-reduced-motion: reduce) { .garland-bulbs span, .christmas-tree, .christmas-tree::after, .christmas-flake { animation: none !important; } }
+
+/* ГОЛОСОВАЯ ПАНЕЛЬ */
+.asuna-voice-panel { margin: 10px 4px 14px; padding: 14px; border: 1px solid #d59bea77; border-radius: 22px; background: linear-gradient(145deg,#241632f2,#120d20f5); box-shadow: 0 8px 26px #05030b66; }
+.voice-panel-header { display:flex; align-items:center; justify-content:space-between; gap:10px; color:#ffe2fa; }
+#voiceStatus { margin-top:4px; color:#d8c6e8; font-size:12px; }
+.voice-panel-controls { display:flex; gap:7px; }
+.voice-panel-controls button { width:34px; height:34px; border-radius:11px; border:1px solid #d59bea66; background:#392449; color:white; }
+.voice-flower-stage { height:100px; display:flex; align-items:center; justify-content:center; position:relative; }
+.voice-sakura { font-size:54px; filter:drop-shadow(0 0 14px #ff9bd5); animation:voiceBloom 2s ease-in-out infinite; }
+.voice-snow { position:absolute; top:10px; right:28%; color:#d9f3ff; animation:voiceSnow 3s ease-in-out infinite; }
+@keyframes voiceBloom { 0%,100% { transform:scale(.94) rotate(-4deg); } 50% { transform:scale(1.08) rotate(4deg); } }
+@keyframes voiceSnow { 0%,100% { transform:translateY(0); opacity:.5; } 50% { transform:translateY(15px); opacity:1; } }
+.voice-transcript { margin-top:9px; padding:10px 12px; border-radius:14px; background:#ffffff0b; border:1px solid #c99be833; overflow-wrap:anywhere; line-height:1.45; }
+.voice-transcript small { display:block; margin-bottom:5px; color:#d8a9ee; font-size:10px; letter-spacing:.08em; }
+.voice-images { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:9px; }
+.voice-images img { width:100%; border-radius:12px; object-fit:cover; }
+.asuna-voice-panel.minimized .voice-flower-stage, .asuna-voice-panel.minimized .voice-transcript, .asuna-voice-panel.minimized .voice-images { display:none; }
+
+/* КОМНАТЫ УЧЁБЫ И МУЗЫКИ */
+.feature-screen { position:relative; z-index:3; min-height:100vh; max-width:520px; margin:auto; padding:16px; color:#fff4ff; }
+.feature-screen-header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.feature-screen-header h2 { margin:0; font-size:20px; color:#ffe2fa; }
+.feature-card { padding:16px; margin:12px 0; border:1px solid #d5a1eb55; border-radius:20px; background:linear-gradient(145deg,#30203fee,#1c1428ee); }
+.feature-card label { display:block; margin:10px 0 6px; color:#e4d3ee; font-size:13px; }
+.feature-card select, .feature-card input[type=text], .feature-card textarea { width:100%; padding:12px; border:1px solid #b987d977; border-radius:12px; background:#170f24; color:white; font:inherit; }
+.feature-card textarea { min-height:110px; resize:vertical; }
+.action-button { width:100%; margin-top:12px; padding:13px; border:0; border-radius:14px; color:white; font-weight:bold; background:linear-gradient(135deg,#bd65d7,#e57bb6); }
+.music-audio { width:100%; margin:14px 0; }
+.music-track { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin:7px 0; padding:11px; border:1px solid #b987d955; border-radius:12px; background:#2b1d3b; color:white; text-align:left; overflow-wrap:anywhere; }
+.music-track.active { border-color:#ff9bc9; background:#50304f; }
+.music-note { color:#d8c6e2; font-size:12px; line-height:1.45; }
+@media (prefers-reduced-motion: reduce) { .voice-sakura,.voice-snow { animation:none !important; } }
+
 </style>
 </head>
 
@@ -1110,6 +1163,13 @@ body[data-motion="reduced"] .flower { transform: none; }
     <div id="worldStars"></div>
     <div class="world-moon">🌙</div>
     <div class="world-blossoms">🌸</div>
+</div>
+<div id="christmasDecor" aria-hidden="true">
+    <div class="christmas-garland"><div class="garland-wire"></div><div class="garland-bulbs">
+        <span style="--bulb:#ff7da8;--delay:0s"></span><span style="--bulb:#ffe58a;--delay:.2s"></span><span style="--bulb:#8fffc0;--delay:.4s"></span><span style="--bulb:#9bdcff;--delay:.6s"></span><span style="--bulb:#d6a4ff;--delay:.8s"></span><span style="--bulb:#ff7da8;--delay:1s"></span><span style="--bulb:#ffe58a;--delay:1.2s"></span><span style="--bulb:#8fffc0;--delay:1.4s"></span><span style="--bulb:#9bdcff;--delay:1.6s"></span>
+    </div></div>
+    <div class="christmas-tree">🎄</div>
+    <div id="christmasSnow"></div>
 </div>
 
 <!-- ЗАСТАВКА -->
@@ -1201,13 +1261,13 @@ body[data-motion="reduced"] .flower { transform: none; }
             <small>Поговорим обо всём</small>
         </button>
 
-        <button class="feature" onclick="showComingSoon('Учёба')">
+        <button class="feature" onclick="openStudyRoom()">
             <span class="emoji">📚</span>
             <strong>Учёба</strong>
             <small>Учимся вместе</small>
         </button>
 
-        <button class="feature" onclick="showComingSoon('Музыка')">
+        <button class="feature" onclick="openMusicRoom()">
             <span class="emoji">🎵</span>
             <strong>Музыка</strong>
             <small>Наше музыкальное пространство</small>
@@ -1341,6 +1401,45 @@ body[data-motion="reduced"] .flower { transform: none; }
     <button id="sendButton" onclick="sendMessage()">➤</button>
 </div>
 
+<!-- КОМНАТА УЧЁБЫ -->
+<div id="studyScreen" class="feature-screen hidden">
+    <div class="feature-screen-header">
+        <button class="back-button" type="button" onclick="closeStudyRoom()">←</button>
+        <div><h2>📚 Учимся вместе</h2><div class="chat-subtitle">Асуна поможет разобраться, а не просто списать 💜</div></div>
+    </div>
+    <div class="feature-card">
+        <label for="studyLevel">Твой уровень</label>
+        <select id="studyLevel">
+            <option value="1-4">1–4 классы</option><option value="5-9" selected>5–9 классы</option><option value="10-11">10–11 классы</option><option value="college">Колледж</option><option value="university">Университет</option>
+        </select>
+        <label for="studySubject">Предмет</label>
+        <select id="studySubject">
+            <option>Общий вопрос</option><option>Математика</option><option>Русский язык</option><option>Литература</option><option>История</option><option>Физика</option><option>Химия</option><option>Биология</option><option>Информатика</option><option>Английский язык</option><option>География</option><option>Другое</option>
+        </select>
+        <label for="studyQuestion">Что будем разбирать?</label>
+        <textarea id="studyQuestion" placeholder="Напиши тему, вопрос или условие задачи..."></textarea>
+        <button class="action-button" type="button" onclick="startStudySession()">Начать заниматься 💜</button>
+        <p class="music-note">Можно попросить объяснить тему простыми словами, разобрать задачу по шагам или проверить твой ответ.</p>
+    </div>
+</div>
+
+<!-- МУЗЫКАЛЬНАЯ КОМНАТА -->
+<div id="musicScreen" class="feature-screen hidden">
+    <div class="feature-screen-header">
+        <button class="back-button" type="button" onclick="closeMusicRoom()">←</button>
+        <div><h2>🎵 Музыкальная комната</h2><div class="chat-subtitle">Твой локальный плейлист</div></div>
+    </div>
+    <div class="feature-card">
+        <div style="font-size:48px;text-align:center">🎧</div>
+        <strong id="musicNowPlaying">Выбери свою музыку</strong>
+        <audio id="musicPlayer" class="music-audio" controls preload="metadata"></audio>
+        <label for="musicFiles">Добавить аудиофайлы с устройства</label>
+        <input id="musicFiles" type="file" accept="audio/*" multiple>
+        <p class="music-note">Файлы остаются на твоём устройстве. Для онлайн-каталога и потокового воспроизведения понадобится отдельный музыкальный сервис.</p>
+        <div id="musicPlaylist" aria-live="polite"></div>
+    </div>
+</div>
+
 <!-- БОКОВАЯ ПАНЕЛЬ -->
 <div id="sideMenu" onclick="closeMenuOutside(event)">
     <div class="drawer">
@@ -1357,6 +1456,7 @@ body[data-motion="reduced"] .flower { transform: none; }
             <button type="button" class="accessibility-toggle" id="textSizeToggle" aria-pressed="false" onclick="toggleTextSize()">🔎 Увеличить текст: выкл.</button>
             <button type="button" class="accessibility-toggle" id="motionToggle" aria-pressed="false" onclick="toggleReducedMotion()">✨ Отключить анимации: выкл.</button>
             <button type="button" class="accessibility-toggle" id="autoVoiceToggle" aria-pressed="false" onclick="toggleAutoVoice()">🎙️ Автоматический голос: выкл.</button>
+            <button type="button" class="accessibility-toggle" id="christmasToggle" aria-pressed="true" onclick="toggleChristmasDecor()">🎄 Новогоднее оформление: вкл.</button>
         </section>
         <button onclick="closeMenu(); showComingSoon('Внешность Асуны')">🌸 Внешность и персонаж</button>
         <button onclick="closeMenu(); showComingSoon('Голос')">🎙️ Голос</button>
@@ -1393,6 +1493,32 @@ let voiceInputActive = false;
 let voiceBaseText = "";
 let voiceTranscript = "";
 
+function showAsunaVoice() {
+    const panel = document.getElementById("asunaVoicePanel");
+    if (!panel) return;
+    panel.classList.remove("hidden", "minimized");
+}
+
+function minimizeAsunaVoice() {
+    const panel = document.getElementById("asunaVoicePanel");
+    if (panel) panel.classList.toggle("minimized");
+}
+
+function closeAsunaVoice() {
+    const panel = document.getElementById("asunaVoicePanel");
+    if (panel) panel.classList.add("hidden");
+}
+
+function setVoicePanelStatus(message) {
+    const status = document.getElementById("voiceStatus");
+    if (status) status.textContent = message;
+}
+
+function setVoicePanelText(id, message) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = message;
+}
+
 if (SpeechRecognitionAPI) {
     voiceRecognition = new SpeechRecognitionAPI();
 
@@ -1402,6 +1528,9 @@ if (SpeechRecognitionAPI) {
 
     voiceRecognition.onstart = () => {
         voiceInputActive = true;
+        showAsunaVoice();
+        setVoicePanelStatus("Слушаю тебя… 💜");
+        setVoicePanelText("voiceUserText", "Говори, я внимательно слушаю…");
         document.body.dataset.asunaAction = "listening";
         voiceInputButton.classList.add("is-open", "is-listening");
         voiceInputButton.setAttribute("aria-pressed", "true");
@@ -1424,6 +1553,7 @@ if (SpeechRecognitionAPI) {
         input.value = voiceBaseText +
             (voiceBaseText && (voiceTranscript || interim) ? " " : "") +
             voiceTranscript + interim;
+        setVoicePanelText("voiceUserText", (voiceTranscript + interim).trim() || "Распознаю речь…");
     };
 
     voiceRecognition.onerror = (event) => {
@@ -1433,7 +1563,11 @@ if (SpeechRecognitionAPI) {
 
     voiceRecognition.onend = () => {
         voiceInputActive = false;
-        document.body.dataset.asunaAction = "idle";
+        if (document.body.dataset.asunaAction === "listening") {
+            document.body.dataset.asunaAction = "idle";
+        }
+        setVoicePanelStatus("Готова к разговору 💜");
+        if (voiceTranscript.trim()) setVoicePanelText("voiceUserText", voiceTranscript.trim());
 
         voiceInputButton.classList.remove("is-listening");
         voiceInputButton.classList.add("is-open");
@@ -1459,6 +1593,8 @@ function toggleVoiceInput() {
 
     voiceBaseText = input.value.trim();
     voiceTranscript = "";
+    showAsunaVoice();
+    setVoicePanelStatus("Подключаю микрофон…");
 
     try {
         voiceRecognition.start();
@@ -1679,6 +1815,47 @@ function toggleReducedMotion() {
 
 applyAppearanceSettings();
 
+/* НОВОГОДНЕЕ ОФОРМЛЕНИЕ */
+let christmasEnabled = true;
+try {
+    const savedChristmas = localStorage.getItem("asunaChristmasDecor");
+    if (savedChristmas !== null) christmasEnabled = savedChristmas === "true";
+} catch (error) {}
+
+function applyChristmasDecor() {
+    document.body.dataset.christmas = christmasEnabled ? "on" : "off";
+    const button = document.getElementById("christmasToggle");
+    if (button) {
+        button.setAttribute("aria-pressed", String(christmasEnabled));
+        button.textContent = christmasEnabled ? "🎄 Новогоднее оформление: вкл." : "🎄 Новогоднее оформление: выкл.";
+    }
+}
+
+function toggleChristmasDecor() {
+    christmasEnabled = !christmasEnabled;
+    try { localStorage.setItem("asunaChristmasDecor", String(christmasEnabled)); } catch (error) {}
+    applyChristmasDecor();
+}
+
+function createChristmasSnow() {
+    const snow = document.getElementById("christmasSnow");
+    if (!snow || snow.childElementCount) return;
+    for (let i = 0; i < 34; i++) {
+        const flake = document.createElement("span");
+        flake.className = "christmas-flake";
+        flake.textContent = Math.random() > .45 ? "❄" : "•";
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.setProperty("--size", (7 + Math.random() * 12) + "px");
+        flake.style.setProperty("--duration", (9 + Math.random() * 13) + "s");
+        flake.style.setProperty("--delay", (-Math.random() * 20) + "s");
+        flake.style.setProperty("--drift", (-45 + Math.random() * 90) + "px");
+        flake.style.setProperty("--opacity", (.3 + Math.random() * .6).toFixed(2));
+        snow.appendChild(flake);
+    }
+}
+applyChristmasDecor();
+createChristmasSnow();
+
 /* ВРЕМЯ СУТОК */
 
 function updateWorldTime() {
@@ -1851,8 +2028,9 @@ function stopVoice() {
         currentTTSController = null;
     }
     if (document.body.dataset.asunaAction === "speaking") {
-        document.body.dataset.asunaAction = "idle";
+        document.body.dataset.asunaAction = voiceInputActive ? "listening" : "idle";
     }
+    setVoicePanelStatus(voiceInputActive ? "Слушаю тебя… 💜" : "Асуна рядом 💜");
 
     if (currentAudio) {
         currentAudio.pause();
@@ -1920,8 +2098,11 @@ async function speakMessage(text, button) {
 
         const audio = currentAudio;
         audio.onplay = () => {
-    document.body.dataset.asunaAction = "speaking";
-};
+            document.body.dataset.asunaAction = "speaking";
+            showAsunaVoice();
+            setVoicePanelStatus("Говорю… 💜");
+        };
+        setVoicePanelText("voiceAsunaText", text);
 
         currentTTSController = null;
 
@@ -2273,8 +2454,10 @@ function applyCompanionState(state) {
 
     document.body.dataset.asunaEmotion = emotion;
     document.body.dataset.asunaExpression = expression;
-    document.body.dataset.asunaAction =
-        typeof state.action === "string" ? state.action : "idle";
+    if (!voiceInputActive && document.body.dataset.asunaAction !== "speaking" && document.body.dataset.asunaAction !== "thinking") {
+        document.body.dataset.asunaAction =
+            typeof state.action === "string" ? state.action : "idle";
+    }
     document.body.dataset.asunaMood =
         typeof state.mood === "string" ? state.mood : emotion;
 }
@@ -2337,7 +2520,9 @@ async function sendMessage() {
         body: JSON.stringify({
             message: value,
             userName: userName,
-            history: history.slice(0, -1)
+            history: history.slice(0, -1),
+            studyMode: currentStudyMode,
+            subject: currentStudySubject
         }),
         signal: controller.signal
         });
@@ -2384,6 +2569,7 @@ async function sendMessage() {
         waiting.remove();
 
         const assistantMessage = addMessage(data.reply, "asuna");
+        setVoicePanelText("voiceAsunaText", data.reply);
 if (voiceSettings.autoSpeak) {
     const voiceButton =
         assistantMessage.querySelector(".voice-button");
@@ -2396,6 +2582,8 @@ if (voiceSettings.autoSpeak) {
         });
 
         history = history.slice(-40);
+        currentStudyMode = "general";
+        currentStudySubject = "Общий вопрос";
 
         // Ошибка локального сохранения не отменяет успешный ответ.
         saveChatHistory();
@@ -2419,15 +2607,122 @@ if (voiceSettings.autoSpeak) {
             "Прости, сейчас возникла проблема. 💜\n" + errorMessage,
             "asuna"
         );
+        currentStudyMode = "general";
+        currentStudySubject = "Общий вопрос";
 
     } finally {
         clearTimeout(timeout);
 
         sendButton.disabled = false;
-        document.body.dataset.asunaAction = "idle";
+        if (document.body.dataset.asunaAction === "thinking") {
+            document.body.dataset.asunaAction = voiceInputActive ? "listening" : "idle";
+        }
         input.focus();
     }
 }
+
+/* УЧЁБА */
+let currentStudyMode = "general";
+let currentStudySubject = "Общий вопрос";
+
+function openStudyRoom() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("studyScreen").classList.remove("hidden");
+}
+
+function closeStudyRoom() {
+    document.getElementById("studyScreen").classList.add("hidden");
+    document.getElementById("homeScreen").classList.remove("hidden");
+}
+
+function startStudySession() {
+    const level = document.getElementById("studyLevel").value;
+    const subject = document.getElementById("studySubject").value;
+    const question = document.getElementById("studyQuestion").value.trim();
+    if (!question) {
+        showNotice("Напиши тему или задание, и начнём 💜");
+        return;
+    }
+    currentStudyMode = level;
+    currentStudySubject = subject;
+    document.getElementById("studyQuestion").value = "";
+    document.getElementById("studyScreen").classList.add("hidden");
+    openChat();
+    input.value = `Предмет: ${subject}. ${question}`;
+    sendMessage();
+}
+
+/* МУЗЫКА: воспроизведение выбранных локальных файлов */
+let musicTracks = [];
+let musicObjectUrls = [];
+let currentMusicIndex = -1;
+const musicPlayer = document.getElementById("musicPlayer");
+const musicFilesInput = document.getElementById("musicFiles");
+
+function openMusicRoom() {
+    document.getElementById("homeScreen").classList.add("hidden");
+    document.getElementById("musicScreen").classList.remove("hidden");
+}
+
+function closeMusicRoom() {
+    document.getElementById("musicScreen").classList.add("hidden");
+    document.getElementById("homeScreen").classList.remove("hidden");
+}
+
+function renderMusicPlaylist() {
+    const list = document.getElementById("musicPlaylist");
+    if (!list) return;
+    list.replaceChildren();
+    if (!musicTracks.length) {
+        const empty = document.createElement("p");
+        empty.className = "music-note";
+        empty.textContent = "Плейлист пока пуст. Добавь музыку с телефона 🌸";
+        list.appendChild(empty);
+        return;
+    }
+    musicTracks.forEach((track, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "music-track" + (index === currentMusicIndex ? " active" : "");
+        button.textContent = `${index + 1}. ${track.name}`;
+        button.addEventListener("click", () => playMusicTrack(index));
+        list.appendChild(button);
+    });
+}
+
+function playMusicTrack(index) {
+    if (index < 0 || index >= musicTracks.length || !musicPlayer) return;
+    currentMusicIndex = index;
+    musicPlayer.src = musicTracks[index].url;
+    document.getElementById("musicNowPlaying").textContent = "🎶 " + musicTracks[index].name;
+    musicPlayer.play().catch(() => showNotice("Нажми Play на плеере, чтобы начать воспроизведение."));
+    renderMusicPlaylist();
+}
+
+if (musicFilesInput) {
+    musicFilesInput.addEventListener("change", event => {
+        const files = Array.from(event.target.files || []).filter(file => file.type.startsWith("audio/"));
+        files.forEach(file => {
+            const url = URL.createObjectURL(file);
+            musicObjectUrls.push(url);
+            musicTracks.push({ name: file.name, url });
+        });
+        renderMusicPlaylist();
+        if (currentMusicIndex < 0 && musicTracks.length) playMusicTrack(0);
+        event.target.value = "";
+    });
+}
+
+if (musicPlayer) {
+    musicPlayer.addEventListener("ended", () => {
+        if (currentMusicIndex + 1 < musicTracks.length) playMusicTrack(currentMusicIndex + 1);
+    });
+}
+
+window.addEventListener("beforeunload", () => {
+    musicObjectUrls.forEach(url => URL.revokeObjectURL(url));
+});
+renderMusicPlaylist();
 
 /* ОТПРАВКА ПО ENTER */
 
@@ -2441,4 +2736,4 @@ input.addEventListener("keydown", function(event) {
 </script>
 
 </body>
-</html>
+                    </html>
