@@ -485,6 +485,34 @@ body[data-asuna-emotion="tenderness"] .flower {
     0%, 100% { transform: scale(.97); }
     50% { transform: scale(1.07); }
 }
+    /* НОВЫЕ СОСТОЯНИЯ САКУРЫ */
+
+body[data-asuna-action="listening"] .flower {
+    animation: flowerListening 1.4s ease-in-out infinite;
+}
+
+body[data-asuna-action="thinking"] .flower {
+    animation: flowerThinking 2s ease-in-out infinite;
+}
+
+body[data-asuna-action="speaking"] .flower {
+    animation: flowerSpeaking 1s ease-in-out infinite;
+}
+
+@keyframes flowerListening {
+    0%, 100% { transform: scale(.96); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes flowerThinking {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.05) rotate(3deg); }
+}
+
+@keyframes flowerSpeaking {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
 
 .hero-label { color: #f5d9ff; margin-top: 10px; font-size: 14px; }
 .hero-hint { color: #d4c0df; font-size: 12px; margin-top: 7px; }
@@ -1346,6 +1374,7 @@ if (SpeechRecognitionAPI) {
 
     voiceRecognition.onstart = () => {
         voiceInputActive = true;
+        document.body.dataset.asunaAction = "listening";
         voiceInputButton.classList.add("is-open", "is-listening");
         voiceInputButton.setAttribute("aria-pressed", "true");
         voiceInputButton.setAttribute("aria-label", "Остановить голосовой ввод");
@@ -1376,6 +1405,7 @@ if (SpeechRecognitionAPI) {
 
     voiceRecognition.onend = () => {
         voiceInputActive = false;
+        document.body.dataset.asunaAction = "idle";
 
         voiceInputButton.classList.remove("is-listening");
         voiceInputButton.classList.add("is-open");
@@ -1792,6 +1822,9 @@ function stopVoice() {
         currentTTSController.abort();
         currentTTSController = null;
     }
+    if (document.body.dataset.asunaAction === "speaking") {
+        document.body.dataset.asunaAction = "idle";
+    }
 
     if (currentAudio) {
         currentAudio.pause();
@@ -1858,6 +1891,9 @@ async function speakMessage(text, button) {
         currentAudio = new Audio(currentAudioUrl);
 
         const audio = currentAudio;
+        audio.onplay = () => {
+    document.body.dataset.asunaAction = "speaking";
+};
 
         currentTTSController = null;
 
@@ -2250,6 +2286,7 @@ async function sendMessage() {
 
     input.value = "";
     sendButton.disabled = true;
+    document.body.dataset.asunaAction = "thinking";
 
     const waiting = addMessage(
     "Асуна готовит ответ... 💜",
@@ -2359,6 +2396,7 @@ if (voiceSettings.autoSpeak) {
         clearTimeout(timeout);
 
         sendButton.disabled = false;
+        document.body.dataset.asunaAction = "idle";
         input.focus();
     }
 }
