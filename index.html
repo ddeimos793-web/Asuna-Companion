@@ -2496,6 +2496,7 @@ function openChat() {
 }
 
 function closeChat() {
+    if (location.hash === "#chat") history.replaceState(null, "", location.pathname + location.search);
     if (voiceInputActive && voiceRecognition) {
         voiceRecognition.stop();
     }
@@ -2957,6 +2958,14 @@ input.addEventListener("keydown", function(event) {
     }
 });
 
+// Unity opens this route directly. A normal visit still starts on the home screen.
+function enterChatFromLink() {
+    if (location.hash !== "#chat") return;
+    closeSplash();
+    openChat();
+}
+window.addEventListener("hashchange", enterChatFromLink);
+enterChatFromLink();
 </script>
 
 </body>
