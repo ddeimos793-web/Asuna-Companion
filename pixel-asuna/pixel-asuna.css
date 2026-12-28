@@ -1,0 +1,136 @@
+
+.pixel-asuna {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  height: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.asuna-glow {
+  position: absolute;
+  width: 75%;
+  height: 55%;
+  bottom: 8%;
+  left: 12.5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(169, 138, 255, 0.28),
+    rgba(255, 131, 189, 0.12),
+    transparent 70%
+  );
+  filter: blur(18px);
+  z-index: -1;
+  transition: opacity .6s, background .6s;
+}
+
+.asuna-sprite {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transform-origin: center bottom;
+  animation: asuna-idle 3.5s ease-in-out infinite;
+  transition: filter .5s;
+}
+
+/* Радость */
+.pixel-asuna[data-mood="happy"] .asuna-sprite {
+  animation: asuna-happy 1.8s ease-in-out infinite;
+}
+
+.pixel-asuna[data-mood="happy"] .asuna-glow {
+  background: radial-gradient(
+    circle,
+    rgba(255, 131, 189, .42),
+    transparent 70%
+  );
+}
+
+/* Смущение */
+.pixel-asuna[data-mood="shy"] .asuna-sprite {
+  animation: asuna-shy 3s ease-in-out infinite;
+  filter: saturate(1.15) brightness(1.05);
+}
+
+/* Грусть */
+.pixel-asuna[data-mood="sad"] .asuna-sprite {
+  animation: asuna-sad 5s ease-in-out infinite;
+  filter: brightness(.85);
+}
+
+.pixel-asuna[data-mood="sad"] .asuna-glow {
+  opacity: .35;
+}
+
+/* Сонливость */
+.pixel-asuna[data-mood="sleepy"] .asuna-sprite {
+  animation: asuna-sleepy 5s ease-in-out infinite;
+  filter: brightness(.82);
+}
+
+/* Любопытство */
+.pixel-asuna[data-mood="curious"] .asuna-sprite {
+  animation: asuna-curious 2.5s ease-in-out infinite;
+}
+
+/* Серьёзность */
+.pixel-asuna[data-mood="serious"] .asuna-sprite {
+  animation: asuna-serious 4s ease-in-out infinite;
+}
+
+.pixel-asuna[data-mood="serious"] .asuna-glow {
+  opacity: .2;
+}
+
+/* Анимации */
+@keyframes asuna-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes asuna-happy {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes asuna-shy {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(-2deg); }
+}
+
+@keyframes asuna-sad {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes asuna-sleepy {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@keyframes asuna-curious {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes asuna-serious {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asuna-sprite {
+    animation: none !important;
+  }
+}
